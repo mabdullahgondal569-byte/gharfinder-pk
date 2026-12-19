@@ -78,7 +78,7 @@ function buildInitialCatalog() {
     for (let i = 0; i < 22; i++) {
       const area = cObj.areas[i % cObj.areas.length];
       const cfg = CONFIGS[(i + cIdx) % CONFIGS.length];
-      const isRent = i % 3 !== 2; // ~67% Rent, ~33% Buy
+      const isRent = i % 3 !== 2;
       const listingType = isRent ? 'Rent' : 'Buy';
       const seller = SELLERS[(idCounter + i) % SELLERS.length];
       const img = HOUSE_IMAGES[(idCounter + cIdx) % HOUSE_IMAGES.length];
@@ -105,6 +105,8 @@ function buildInitialCatalog() {
         seller_name: seller.name,
         seller_phone: seller.phone,
         seller_whatsapp: seller.phone.replace(/[^0-9]/g, ''),
+        owner_email: null,
+        status: 'Active',
         description: `Well-maintained ${cfg.size} ${cfg.type.toLowerCase()} situated in ${area}, ${cObj.city}. Features ${cfg.beds} spacious bedrooms with attached tiled baths, modern kitchen, car porch, and 24/7 security.`,
         is_verified: true
       });
@@ -117,7 +119,6 @@ let inMemoryProperties = buildInitialCatalog();
 let inMemoryUsers = [];
 let inMemoryInquiries = [];
 
-// Health endpoint
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'OK',
@@ -128,7 +129,6 @@ app.get('/api/health', (req, res) => {
   });
 });
 
-// Get Cities Metadata
 app.get('/api/cities', (req, res) => {
   const summary = CITIES_DATA.map(c => ({
     city: c.city,
@@ -137,11 +137,14 @@ app.get('/api/cities', (req, res) => {
   res.json(summary);
 });
 
-// Get Properties with filtering
 app.get('/api/properties', async (req, res) => {
-  const { city, listing_type, max_price, beds, search } = req.query;
+  const { city, listing_type, max_price, beds, search, owner_email } = req.query;
   let results = [...inMemoryProperties];
 
+  if (owner_email) {
+    results = results.filter(p => (p.owner_email || '').toLowerCase() === owner_email.toLowerCase());
+    return res.json(results);
+  }
   if (city && city !== 'All') {
     results = results.filter(p => p.city.toLowerCase() === city.toLowerCase());
   }
@@ -171,7 +174,7 @@ app.post('/api/properties', async (req, res) => {
   const {
     title, city, area, listing_type, property_type,
     size_label, bedrooms, bathrooms, price_pkr,
-    image_url, seller_name, seller_phone, description
+    image_url, seller_name, seller_phone, description, owner_email
   } = req.body;
 
   if (!title || !city || !area || !price_pkr || !seller_name || !seller_phone) {
@@ -196,6 +199,8 @@ app.post('/api/properties', async (req, res) => {
     seller_name: seller_name.trim(),
     seller_phone: cleanPhone,
     seller_whatsapp: cleanPhone.replace(/[^0-9]/g, '') || '923001234567',
+    owner_email: owner_email ? owner_email.trim().toLowerCase() : 'guest',
+    status: 'Active',
     description: description || `Newly listed ${size_label || '5 Marla'} property in ${area}, ${city}. Contact seller directly for visit.`,
     is_verified: true
   };
@@ -215,7 +220,25 @@ app.post('/api/properties', async (req, res) => {
   res.status(201).json(newProp);
 });
 
-// Buyer submits an inquiry / callback request
+// Update property status (Active / Pending / Rented / Sold)
+app.patch('/api/properties/:id/status', (req, res) => {
+  const prop = inMemoryProperties.find(p => p.id === Number(req.params.id));
+  if (!prop) return res.status(404).json({ error: 'Property not found.' });
+
+  const allowed = ['Active', 'Pending', 'Rented', 'Sold'];
+  const nextStatus = allowed.includes(req.body.status) ? req.body.status : 'Active';
+  prop.status = nextStatus;
+  res.json(prop);
+});
+
+// Delete a user posting
+app.delete('/api/properties/:id', (req, res) => {
+  const idx = inMemoryProperties.findIndex(p => p.id === Number(req.params.id));
+  if (idx === -1) return res.status(404).json({ error: 'Property not found.' });
+  const removed = inMemoryProperties.splice(idx, 1)[0];
+  res.json({ success: true, removedId: removed.id });
+});
+
 app.post('/api/inquiries', async (req, res) => {
   const { property_id, buyer_name, buyer_phone, buyer_email, message } = req.body;
   if (!property_id || !buyer_name || !buyer_phone) {
@@ -244,7 +267,6 @@ app.get('/api/inquiries', (req, res) => {
   res.json(inMemoryInquiries);
 });
 
-// Auth Register
 app.post('/api/auth/register', async (req, res) => {
   const { fullName, email, phone, password } = req.body;
   if (!fullName || !email || !password) {
@@ -261,7 +283,6 @@ app.post('/api/auth/register', async (req, res) => {
   res.status(201).json({ token, user: { id: user.id, full_name: user.full_name, email: user.email, phone: user.phone } });
 });
 
-// Auth Login
 app.post('/api/auth/login', async (req, res) => {
   const { email, password } = req.body;
   const user = inMemoryUsers.find(u => u.email.toLowerCase() === (email || '').toLowerCase());
@@ -274,7 +295,6 @@ app.post('/api/auth/login', async (req, res) => {
   res.json({ token, user: { id: user.id, full_name: user.full_name, email: user.email, phone: user.phone } });
 });
 
-// Catch-all for SPA
 app.get('*', (req, res) => {
   res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
