@@ -35,7 +35,7 @@
           264+ Verified Properties Live Across 12 Pakistani Cities
         </span>
         <span class="hidden md:inline text-slate-700">|</span>
-        <span class="hidden md:inline">Direct Owner &amp; Verified Agency Contacts</span>
+        <span class="hidden md:inline">Zero Agent Fees • Direct Owner &amp; Verified Contacts</span>
       </div>
       <div class="text-slate-400 font-medium">
         ITU Lahore • BSEE-26A Final Project • M. Ibrahim
@@ -45,7 +45,7 @@
 
   <!-- Main Sticky Navbar -->
   <header class="bg-white/95 backdrop-blur-md border-b border-slate-200 sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
       <a href="#" class="flex items-center gap-2.5">
         <div class="w-10 h-10 rounded-xl bg-emerald-700 flex items-center justify-center text-white shadow-sm">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
@@ -58,13 +58,16 @@
         </div>
       </a>
 
-      <div class="flex items-center gap-2.5">
-        <button onclick="openLeadsModal()" class="hidden md:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/70 rounded-lg transition">
-          Buyer Inquiries (<span id="inquiryCountBadge">0</span>)
+      <div class="flex items-center gap-2">
+        <button onclick="openMyPostingsModal()" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/70 rounded-lg transition">
+          My Postings (<span id="myPostingsBadge">0</span>)
+        </button>
+        <button onclick="openLeadsModal()" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-semibold text-slate-700 hover:text-slate-900 bg-slate-100 hover:bg-slate-200/70 rounded-lg transition">
+          Inquiries (<span id="inquiryCountBadge">0</span>)
         </button>
         <button onclick="openPostModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs sm:text-sm font-semibold text-white bg-emerald-700 hover:bg-emerald-800 rounded-lg transition shadow-sm">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-          Post a Property
+          Post
         </button>
         <div id="authSection" class="flex items-center gap-2">
           <button onclick="openAuthModal('login')" class="px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 rounded-lg transition">Sign In</button>
@@ -77,38 +80,31 @@
   <section class="hero-bg text-white border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16">
       <div class="max-w-3xl">
-        <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-400 mb-2">Rent or Buy Directly From Verified Owners</span>
+        <span class="inline-block text-xs font-bold uppercase tracking-widest text-emerald-400 mb-2">Direct Owner Deals • Heavy Agent Fees Waived Off</span>
         <h1 class="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[1.12]">
           Find your next home across 12 cities in Pakistan.
         </h1>
         <p class="text-sm sm:text-base text-slate-300 mt-3 max-w-2xl">
-          Browse verified houses, portions, and villas with transparent monthly rent or purchase prices, real photos, and direct seller phone &amp; WhatsApp contacts.
+          Browse verified houses, portions, and villas with transparent monthly rent or purchase prices, real photos, and direct seller phone &amp; WhatsApp contacts—with no middleman commission.
         </p>
       </div>
 
       <!-- Search Filter Bar -->
       <div class="mt-8 bg-white rounded-2xl p-3 shadow-2xl border border-white/10 text-slate-900">
         <div class="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center">
-          <!-- Purpose Toggle -->
           <div class="md:col-span-3 grid grid-cols-3 gap-1 p-1 bg-slate-100 rounded-xl">
             <button type="button" data-type="All" onclick="setListingType('All')" class="type-btn py-2 text-xs font-bold rounded-lg bg-white text-slate-900 shadow-xs transition">All</button>
             <button type="button" data-type="Rent" onclick="setListingType('Rent')" class="type-btn py-2 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition">Rent</button>
             <button type="button" data-type="Buy" onclick="setListingType('Buy')" class="type-btn py-2 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition">Buy</button>
           </div>
-
-          <!-- City Selector -->
           <div class="md:col-span-3">
             <select id="cityFilter" onchange="fetchProperties()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:border-emerald-700">
               <option value="All">All Cities (12 Cities)</option>
             </select>
           </div>
-
-          <!-- Area / Keyword Search -->
           <div class="md:col-span-4">
             <input id="searchInput" type="text" oninput="fetchProperties()" placeholder="Search DHA, Bahria Town, Johar Town, 10 Marla..." class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-700" />
           </div>
-
-          <!-- Bedrooms Filter -->
           <div class="md:col-span-2">
             <select id="bedsFilter" onchange="fetchProperties()" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:border-emerald-700">
               <option value="0">Any Beds</option>
@@ -121,7 +117,6 @@
         </div>
       </div>
 
-      <!-- Quick City Pills -->
       <div id="cityPills" class="flex items-center gap-2 overflow-x-auto no-scrollbar mt-4 pb-1"></div>
     </div>
   </section>
@@ -138,10 +133,8 @@
       </div>
     </div>
 
-    <!-- Cards Grid -->
     <section id="propertiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></section>
 
-    <!-- Pagination / Load More -->
     <div id="loadMoreWrap" class="text-center pt-4 hidden">
       <button onclick="loadMoreCards()" class="px-6 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-sm font-bold text-slate-800 shadow-xs transition">
         Load More Properties
@@ -163,6 +156,20 @@
     </div>
   </footer>
 
+  <!-- My Postings / Status Modal -->
+  <div id="myPostingsModal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4 z-50">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="font-display text-lg font-bold text-slate-900">My Postings &amp; Listing Status</h3>
+          <p class="text-xs text-slate-500">Track your live listings, update status (Active, Pending, Rented, Sold), or remove them</p>
+        </div>
+        <button onclick="closeMyPostingsModal()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
+      </div>
+      <div id="myPostingsList" class="max-h-96 overflow-y-auto space-y-3 text-xs"></div>
+    </div>
+  </div>
+
   <!-- Property Details & Seller Contact Modal -->
   <div id="detailModal" class="hidden fixed inset-0 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4 z-50 overflow-y-auto">
     <div class="bg-white rounded-2xl max-w-3xl w-full overflow-hidden shadow-2xl border border-slate-200 my-8">
@@ -171,12 +178,12 @@
         <button onclick="closeDetailModal()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-slate-950/75 text-white hover:bg-slate-950 flex items-center justify-center text-xl leading-none">&times;</button>
         <div class="absolute bottom-4 left-4 flex gap-2">
           <span id="modalTypeBadge" class="px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-emerald-700 text-white shadow"></span>
+          <span id="modalStatusBadge" class="px-3 py-1 rounded-lg text-xs font-extrabold uppercase tracking-wider bg-white/95 text-emerald-800 shadow"></span>
           <span id="modalCityBadge" class="px-3 py-1 rounded-lg text-xs font-bold bg-white/95 text-slate-900 shadow"></span>
         </div>
       </div>
 
       <div class="p-6 grid grid-cols-1 md:grid-cols-12 gap-6">
-        <!-- Left Property Info -->
         <div class="md:col-span-7 space-y-4">
           <div>
             <p id="modalPrice" class="font-display text-2xl sm:text-3xl font-extrabold text-emerald-700 tabular"></p>
@@ -204,10 +211,9 @@
             <p id="modalDesc" class="text-sm text-slate-600 leading-relaxed"></p>
           </div>
 
-          <!-- Direct Seller Card -->
           <div class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Verified Seller / Agent</p>
+              <p class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Verified Seller / Agent (0% Fee)</p>
               <p id="modalSellerName" class="font-display font-bold text-base text-slate-900"></p>
               <p id="modalSellerPhone" class="text-sm font-semibold text-slate-700 tabular mt-0.5"></p>
             </div>
@@ -218,7 +224,6 @@
           </div>
         </div>
 
-        <!-- Right Buyer Contact / Schedule Visit Form -->
         <div class="md:col-span-5 bg-slate-50 p-4 rounded-xl border border-slate-200 flex flex-col justify-between">
           <div class="space-y-3">
             <h4 class="font-display font-bold text-sm text-slate-900">Send Inquiry to Seller</h4>
@@ -243,7 +248,7 @@
       <div class="flex justify-between items-center border-b border-slate-100 pb-3">
         <div>
           <h3 class="font-display text-lg font-bold text-slate-900">List Your House for Rent or Sale</h3>
-          <p class="text-xs text-slate-500">Your listing goes live immediately with your contact details for buyers</p>
+          <p class="text-xs text-slate-500">Your listing goes live immediately with zero commission fees</p>
         </div>
         <button onclick="closePostModal()" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">&times;</button>
       </div>
@@ -340,7 +345,6 @@
   </div>
 
   <script>
-    let allProperties = [];
     let filteredProperties = [];
     let visibleLimit = 18;
     let activeListingType = 'All';
@@ -348,6 +352,17 @@
     let authMode = 'login';
 
     const formatPKR = (num) => 'Rs. ' + Number(num).toLocaleString('en-PK');
+
+    function statusBadgeClasses(status) {
+      if (status === 'Rented' || status === 'Sold') return 'bg-slate-200 text-slate-700';
+      if (status === 'Pending') return 'bg-amber-100 text-amber-800';
+      return 'bg-emerald-100 text-emerald-800';
+    }
+
+    function getCurrentOwnerKey() {
+      const user = JSON.parse(localStorage.getItem('gf_user') || 'null');
+      return user ? user.email.toLowerCase() : 'guest';
+    }
 
     async function init() {
       renderAuthUI();
@@ -367,6 +382,7 @@
 
       await fetchProperties();
       refreshInquiryCount();
+      refreshMyPostingsCount();
     }
 
     function selectCityPill(city) {
@@ -396,13 +412,7 @@
       const search = document.getElementById('searchInput').value;
       const beds = document.getElementById('bedsFilter').value;
 
-      const params = new URLSearchParams({
-        city,
-        listing_type: activeListingType,
-        beds,
-        search
-      });
-
+      const params = new URLSearchParams({ city, listing_type: activeListingType, beds, search });
       const res = await fetch('/api/properties?' + params.toString());
       filteredProperties = await res.json();
       visibleLimit = 18;
@@ -432,6 +442,7 @@
 
       grid.innerHTML = slice.map(p => {
         const isRent = p.listing_type === 'Rent';
+        const st = p.status || 'Active';
         return `
           <article onclick="openDetailModal(${p.id})" class="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-lg transition overflow-hidden cursor-pointer group flex flex-col justify-between">
             <div>
@@ -446,7 +457,7 @@
                   </span>
                 </div>
                 <div class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-slate-950/75 text-white text-[10px] font-semibold">
-                  ✓ Verified Listing
+                  ${st === 'Active' ? '✓ Active' : st}
                 </div>
               </div>
 
@@ -491,6 +502,7 @@
 
       document.getElementById('modalImg').src = p.image_url;
       document.getElementById('modalTypeBadge').textContent = `For ${p.listing_type}`;
+      document.getElementById('modalStatusBadge').textContent = p.status || 'Active';
       document.getElementById('modalCityBadge').textContent = `${p.area}, ${p.city}`;
       document.getElementById('modalPrice').textContent = formatPKR(p.price_pkr) + (isRent ? ' / month' : '');
       document.getElementById('modalTitle').textContent = p.title;
@@ -546,6 +558,72 @@
       } catch (e) {}
     }
 
+    async function refreshMyPostingsCount() {
+      try {
+        const res = await fetch('/api/properties?owner_email=' + encodeURIComponent(getCurrentOwnerKey()));
+        const list = await res.json();
+        document.getElementById('myPostingsBadge').textContent = list.length;
+      } catch (e) {}
+    }
+
+    async function openMyPostingsModal() {
+      const ownerKey = getCurrentOwnerKey();
+      const res = await fetch('/api/properties?owner_email=' + encodeURIComponent(ownerKey));
+      const list = await res.json();
+      const el = document.getElementById('myPostingsList');
+
+      el.innerHTML = list.length
+        ? list.map(p => {
+            const st = p.status || 'Active';
+            return `
+              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap justify-between items-center gap-3">
+                <div class="min-w-0 flex-1">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${statusBadgeClasses(st)}">${st}</span>
+                    <span class="text-slate-400">• ${p.city}</span>
+                  </div>
+                  <p class="font-bold text-slate-900 mt-1 truncate">${p.title}</p>
+                  <p class="text-slate-600 tabular">${formatPKR(p.price_pkr)} ${p.listing_type === 'Rent' ? '/mo' : ''} • ${p.size_label}</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <select onchange="updateListingStatus(${p.id}, this.value)" class="bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-semibold text-slate-700">
+                    <option value="Active" ${st === 'Active' ? 'selected' : ''}>Active</option>
+                    <option value="Pending" ${st === 'Pending' ? 'selected' : ''}>Pending</option>
+                    <option value="Rented" ${st === 'Rented' ? 'selected' : ''}>Rented</option>
+                    <option value="Sold" ${st === 'Sold' ? 'selected' : ''}>Sold</option>
+                  </select>
+                  <button onclick="deleteListing(${p.id})" class="px-2.5 py-1.5 rounded-lg bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 font-bold">Delete</button>
+                </div>
+              </div>
+            `;
+          }).join('')
+        : `<div class="text-center py-8 space-y-2">
+             <p class="text-slate-500">You haven't posted any properties yet.</p>
+             <button onclick="closeMyPostingsModal(); openPostModal();" class="px-4 py-2 rounded-lg bg-emerald-700 text-white font-bold">Post Your First Property</button>
+           </div>`;
+
+      document.getElementById('myPostingsModal').classList.remove('hidden');
+    }
+
+    function closeMyPostingsModal() { document.getElementById('myPostingsModal').classList.add('hidden'); }
+
+    async function updateListingStatus(id, status) {
+      await fetch(`/api/properties/${id}/status`, {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      });
+      await fetchProperties();
+      await openMyPostingsModal();
+    }
+
+    async function deleteListing(id) {
+      await fetch(`/api/properties/${id}`, { method: 'DELETE' });
+      await fetchProperties();
+      await refreshMyPostingsCount();
+      await openMyPostingsModal();
+    }
+
     async function openLeadsModal() {
       const res = await fetch('/api/inquiries');
       const list = await res.json();
@@ -582,7 +660,8 @@
         bathrooms: document.getElementById('postBeds').value,
         image_url: document.getElementById('postImg').value,
         seller_name: document.getElementById('postSellerName').value,
-        seller_phone: document.getElementById('postSellerPhone').value
+        seller_phone: document.getElementById('postSellerPhone').value,
+        owner_email: getCurrentOwnerKey()
       };
 
       const res = await fetch('/api/properties', {
@@ -599,6 +678,8 @@
       errEl.classList.add('hidden');
       closePostModal();
       await fetchProperties();
+      await refreshMyPostingsCount();
+      openMyPostingsModal();
     }
 
     function openAuthModal(mode) {
@@ -609,10 +690,7 @@
       document.getElementById('authModal').classList.remove('hidden');
     }
 
-    function toggleAuthMode() {
-      openAuthModal(authMode === 'login' ? 'register' : 'login');
-    }
-
+    function toggleAuthMode() { openAuthModal(authMode === 'login' ? 'register' : 'login'); }
     function closeAuthModal() { document.getElementById('authModal').classList.add('hidden'); }
 
     async function submitAuth() {
@@ -635,15 +713,31 @@
         return;
       }
       localStorage.setItem('gf_user', JSON.stringify(data.user));
+      localStorage.setItem('gf_token', data.token);
       closeAuthModal();
       renderAuthUI();
+      refreshMyPostingsCount();
+    }
+
+    function logout() {
+      localStorage.removeItem('gf_user');
+      localStorage.removeItem('gf_token');
+      renderAuthUI();
+      refreshMyPostingsCount();
     }
 
     function renderAuthUI() {
       const user = JSON.parse(localStorage.getItem('gf_user') || 'null');
       const el = document.getElementById('authSection');
       if (user) {
-        el.innerHTML = `<span class="text-xs font-bold text-slate-800">Hi, ${user.full_name}</span>`;
+        el.innerHTML = `
+          <span class="hidden sm:inline text-xs font-bold text-slate-800">${user.full_name}</span>
+          <button onclick="logout()" class="px-3 py-1.5 rounded-lg border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold transition">Log Out</button>
+        `;
+      } else {
+        el.innerHTML = `
+          <button onclick="openAuthModal('login')" class="px-3 py-2 text-xs sm:text-sm font-medium text-slate-700 hover:bg-slate-100 rounded-lg transition">Sign In</button>
+        `;
       }
     }
 
